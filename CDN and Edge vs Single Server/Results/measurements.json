@@ -1,0 +1,182 @@
+[
+  {
+    "source": "CDN",
+    "trial": 1,
+    "ms": 4975.5,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 1,
+    "ms": 6.300000000046566,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 2,
+    "ms": 79,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 2,
+    "ms": 4.5,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 3,
+    "ms": 69.5,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 3,
+    "ms": 3.5,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 4,
+    "ms": 75.30000000004657,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 4,
+    "ms": 6.7000000001862645,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 5,
+    "ms": 129.69999999995343,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 5,
+    "ms": 5.300000000046566,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 6,
+    "ms": 66.60000000009313,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 6,
+    "ms": 4,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 7,
+    "ms": 77.10000000009313,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 7,
+    "ms": 7.099999999860302,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 8,
+    "ms": 114.9000000001397,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 8,
+    "ms": 4.899999999906868,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 9,
+    "ms": 96.39999999990687,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 9,
+    "ms": 5.899999999906868,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  },
+  {
+    "source": "CDN",
+    "trial": 10,
+    "ms": 75.39999999990687,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "HIT, HIT",
+    "status": 200
+  },
+  {
+    "source": "Origin",
+    "trial": 10,
+    "ms": 9.099999999860302,
+    "bytes": 73015,
+    "hash": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9",
+    "cache": "Not reported",
+    "status": 200
+  }
+]

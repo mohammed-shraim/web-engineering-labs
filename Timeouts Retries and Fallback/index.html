@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeouts, Retries and Fallback</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#243342;max-width:900px;margin:35px auto;padding:0 18px} h1{font-size:28px;margin:0 0 10px} .panel{background:white;padding:22px;border:1px solid #d6dee5;border-radius:10px;margin:16px 0} button{background:#176b76;color:white;border:0;padding:10px 15px;border-radius:6px;font-size:15px;cursor:pointer;margin:4px} button:disabled{opacity:.5} table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #d6dee5;padding:8px;text-align:left} th{background:#e8f1f4} pre{white-space:pre-wrap;overflow-wrap:anywhere} iframe{width:100%;height:185px;border:1px solid #d6dee5} canvas{max-width:45%;height:auto;vertical-align:top;margin:5px} small{color:#52616d} .status{color:#176b76;font-weight:600}
+</style>
+<h1>Timeouts, Retries and Fallback</h1><div class="panel"><p>20 normal requests vs 20 protected requests. The server fails six first attempts out of twenty. ID 18 always fails.</p><button id="run" onclick="run()">Run 40 requests</button><button onclick="offlineTest()">Test last value (switch DevTools offline first)</button><button onclick="save()">Save JSON</button><p class="status" id="status">Ready</p><div id="out"></div><p id="offline"></p></div>
+<script>
+let lastGood=null,results=[];
+async function request(id,attempt,timeout){
+  const controller=new AbortController();
+  const timer=timeout?setTimeout(()=>controller.abort(),timeout):null;
+  try{
+    const response=await fetch("/api/data?id="+id+"&attempt="+attempt,{signal:controller.signal,cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const value=await response.json();
+    return value;
+  }finally{clearTimeout(timer);}
+}
+async function plain(id){
+  const start=performance.now();
+  try{await request(id,0,0);return {id,mode:"Unprotected",status:"Fresh",attempts:1,ms:performance.now()-start}}
+  catch(e){return {id,mode:"Unprotected",status:"Failed",attempts:1,ms:performance.now()-start,error:String(e)}}
+}
+async function protectedRequest(id){
+  const start=performance.now();
+  let error="";
+  for(let attempt=0;attempt<=3;attempt++){
+    try{lastGood=await request(id,attempt,350);return {id,mode:"Protected",status:"Fresh",attempts:attempt+1,ms:performance.now()-start,value:lastGood.id}}
+    catch(e){error=String(e);}
+  }
+  return {id,mode:"Protected",status:lastGood?"Fallback":"Failed",attempts:4,ms:performance.now()-start,value:lastGood?.id,error};
+}
+async function run(){
+  results=[];lastGood=null;document.querySelector("#run").disabled=true;
+  for(const mode of ["Unprotected","Protected"]){
+    for(let id=1;id<=20;id++){document.querySelector("#status").textContent=mode+" "+id+"/20";results.push(await(mode==="Unprotected"?plain(id):protectedRequest(id)))}
+  }
+  document.querySelector("#out").innerHTML="<table><tr><th>Mode</th><th>Fresh</th><th>Fallback</th><th>Failed</th></tr>"+["Unprotected","Protected"].map(m=>"<tr><td>"+m+"</td>"+["Fresh","Fallback","Failed"].map(s=>"<td>"+results.filter(r=>r.mode===m&&r.status===s).length+"</td>").join("")+"</tr>").join("")+"</table><p>Fallback is usable old data, not a fresh success.</p>";
+  document.querySelector("#status").textContent="Finished";document.querySelector("#run").disabled=false;return results;
+}
+async function offlineTest(){
+  const r=await protectedRequest(99);
+  document.querySelector("#offline").textContent="Test result: "+r.status+"; displayed reading: "+(r.value??"None")+"; attempts: "+r.attempts;
+  return r;
+}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:"application/json"}));a.download="retry-results.json";a.click();}
+</script>
+</html>

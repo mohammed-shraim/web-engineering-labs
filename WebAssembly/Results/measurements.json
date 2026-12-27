@@ -1,0 +1,29 @@
+[
+  {
+    "size": 256,
+    "pixels": 65536,
+    "jsMs": 0.19999999995343387,
+    "wasmMs": 0.09999999986030161,
+    "wasmWithCopyMs": 0.6500000000232831,
+    "matches": true,
+    "repetitions": 30
+  },
+  {
+    "size": 512,
+    "pixels": 262144,
+    "jsMs": 0.6999999999534339,
+    "wasmMs": 0.30000000004656613,
+    "wasmWithCopyMs": 4,
+    "matches": true,
+    "repetitions": 30
+  },
+  {
+    "size": 1024,
+    "pixels": 1048576,
+    "jsMs": 3,
+    "wasmMs": 1.1999999999534339,
+    "wasmWithCopyMs": 6.699999999953434,
+    "matches": true,
+    "repetitions": 30
+  }
+]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDN vs Single Server</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#243342;max-width:900px;margin:35px auto;padding:0 18px} h1{font-size:28px;margin:0 0 10px} .panel{background:white;padding:22px;border:1px solid #d6dee5;border-radius:10px;margin:16px 0} button{background:#176b76;color:white;border:0;padding:10px 15px;border-radius:6px;font-size:15px;cursor:pointer;margin:4px} button:disabled{opacity:.5} table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #d6dee5;padding:8px;text-align:left} th{background:#e8f1f4} pre{white-space:pre-wrap;overflow-wrap:anywhere} iframe{width:100%;height:185px;border:1px solid #d6dee5} canvas{max-width:45%;height:auto;vertical-align:top;margin:5px} small{color:#52616d} .status{color:#176b76;font-weight:600}
+</style>
+<h1>CDN vs Single Server</h1><div class="panel"><p>Load the exact same Lodash 4.17.21 file 10 times from jsDelivr and from the local origin. Browser cache is bypassed.</p><p><small>The local origin runs on this computer. Results depend on your network and browser.</small></p><button id="run" onclick="run()">Run 20 loads</button><button onclick="save()">Save JSON</button><p class="status" id="status">Ready</p><div id="out"></div></div>
+<script>
+const cdn="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js";
+let results=[];
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+async function measure(source,url,trial){
+  let start=performance.now();
+  try{
+    const r=await fetch(url,{cache:"no-store"});
+    if(!r.ok) throw Error("HTTP "+r.status);
+    const bytes=await r.arrayBuffer();
+    const ms=performance.now()-start;
+    const digest=await crypto.subtle.digest("SHA-256",bytes);
+    const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+    return {source,trial,ms,bytes:bytes.byteLength,hash,cache:r.headers.get("x-cache")||r.headers.get("cf-cache-status")||"Not reported",status:r.status};
+  }catch(e){return {source,trial,error:String(e)}}
+}
+async function run(){
+  document.querySelector("#run").disabled=true; results=[];
+  for(let i=1;i<=10;i++){
+    for(const [source,url] of [["CDN",cdn],["Origin","/lodash.min.js"]]){
+      document.querySelector("#status").textContent=source+" trial "+i+" of 10";
+      results.push(await measure(source,url,i));
+    }
+  }
+  const rows=results.map(r=>"<tr><td>"+r.source+"</td><td>"+r.trial+"</td><td>"+(r.ms?.toFixed(2)??"Error")+"</td><td>"+(r.bytes??"-")+"</td><td>"+(r.cache??r.error)+"</td></tr>").join("");
+  const summary=["CDN","Origin"].map(source=>{const a=results.filter(r=>r.source===source&&r.ms!==undefined);return source+": "+a.length+"/10 successful; mean "+(a.length?mean(a.map(r=>r.ms)).toFixed(2)+" ms":"unavailable")}).join(" | ");
+  document.querySelector("#out").innerHTML="<p>"+summary+"</p><table><tr><th>Source</th><th>Trial</th><th>Load (ms)</th><th>Bytes</th><th>Cache header</th></tr>"+rows+"</table>";
+  document.querySelector("#status").textContent="Finished";
+  document.querySelector("#run").disabled=false; return results;
+}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:"application/json"}));a.download="cdn-results.json";a.click();}
+</script>
+</html>

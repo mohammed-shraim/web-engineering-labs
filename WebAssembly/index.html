@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript vs WebAssembly: Grayscale</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#243342;max-width:900px;margin:35px auto;padding:0 18px} h1{font-size:28px;margin:0 0 10px} .panel{background:white;padding:22px;border:1px solid #d6dee5;border-radius:10px;margin:16px 0} button{background:#176b76;color:white;border:0;padding:10px 15px;border-radius:6px;font-size:15px;cursor:pointer;margin:4px} button:disabled{opacity:.5} table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #d6dee5;padding:8px;text-align:left} th{background:#e8f1f4} pre{white-space:pre-wrap;overflow-wrap:anywhere} iframe{width:100%;height:185px;border:1px solid #d6dee5} canvas{max-width:45%;height:auto;vertical-align:top;margin:5px} small{color:#52616d} .status{color:#176b76;font-weight:600}
+</style>
+<h1>JavaScript vs WebAssembly: Grayscale</h1><div class="panel"><p>Same RGB-to-grayscale filter, same pixels, three input sizes. Each case uses 30 timed repetitions after warm-up.</p><div><canvas id="before" width="256" height="256"></canvas><canvas id="after" width="256" height="256"></canvas></div><p><small>Left: original test image. Right: grayscale.</small></p><button id="run" onclick="run()">Benchmark</button><button onclick="save()">Save JSON</button><p class="status" id="status">Ready</p><div id="out"></div></div>
+<script>
+let results=[];
+function input(size){
+  const a=new Uint8ClampedArray(size*size*4);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){let i=(y*size+x)*4;a[i]=Math.floor(x/size*255);a[i+1]=Math.floor(y/size*255);a[i+2]=(x+y)%256;a[i+3]=255;}
+  return a;
+}
+function grayscaleJS(a){
+  for(let i=0;i<a.length;i+=4){
+    const gray=(77*a[i]+150*a[i+1]+29*a[i+2])>>8;
+    a[i]=a[i+1]=a[i+2]=gray;
+  }
+}
+function median(a){a.sort((x,y)=>x-y);return (a[14]+a[15])/2;}
+function draw(canvas,pixels,size){canvas.getContext("2d").putImageData(new ImageData(pixels,size,size),0,0)}
+async function run(){
+  document.querySelector("#run").disabled=true;
+  document.querySelector("#status").textContent="Running...";
+  const {instance}=await WebAssembly.instantiateStreaming(fetch("/grayscale.wasm"));
+  const {memory,grayscale}=instance.exports;results=[];
+  for(const size of [256,512,1024]){
+    const source=input(size),n=source.length;
+    if(memory.buffer.byteLength<n)memory.grow(Math.ceil((n-memory.buffer.byteLength)/65536));
+    const wasmData=new Uint8Array(memory.buffer,0,n),jsData=new Uint8ClampedArray(source);
+    const js=[],wasm=[],total=[];
+    // Warm-up: avoid timing startup compilation/JIT.
+    for(let k=0;k<5;k++){jsData.set(source);grayscaleJS(jsData);wasmData.set(source);grayscale(n);}
+    for(let k=0;k<30;k++){
+      jsData.set(source);let a=performance.now();grayscaleJS(jsData);js.push(performance.now()-a);
+      let start=performance.now();wasmData.set(source);a=performance.now();grayscale(n);wasm.push(performance.now()-a);
+      const copied=new Uint8ClampedArray(wasmData);total.push(performance.now()-start);
+      if(k===29){
+        const matches=jsData.every((v,i)=>v===copied[i]);
+        results.push({size,pixels:size*size,jsMs:median(js),wasmMs:median(wasm),wasmWithCopyMs:median(total),matches,repetitions:30});
+        if(size===256){draw(document.querySelector("#before"),source,size);draw(document.querySelector("#after"),copied,size);}
+      }
+    }
+  }
+  document.querySelector("#out").innerHTML="<table><tr><th>Image</th><th>JS median ms</th><th>WASM compute ms</th><th>WASM + copies ms</th><th>Matches</th></tr>"+results.map(r=>"<tr><td>"+r.size+" x "+r.size+"</td><td>"+r.jsMs.toFixed(3)+"</td><td>"+r.wasmMs.toFixed(3)+"</td><td>"+r.wasmWithCopyMs.toFixed(3)+"</td><td>"+r.matches+"</td></tr>").join("")+"</table>";
+  document.querySelector("#status").textContent="Finished";document.querySelector("#run").disabled=false;return results;
+}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:"application/json"}));a.download="wasm-results.json";a.click();}
+</script>
+</html>

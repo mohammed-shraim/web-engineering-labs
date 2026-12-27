@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Communication Paradigms</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#243342;max-width:900px;margin:35px auto;padding:0 18px} h1{font-size:28px;margin:0 0 10px} .panel{background:white;padding:22px;border:1px solid #d6dee5;border-radius:10px;margin:16px 0} button{background:#176b76;color:white;border:0;padding:10px 15px;border-radius:6px;font-size:15px;cursor:pointer;margin:4px} button:disabled{opacity:.5} table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #d6dee5;padding:8px;text-align:left} th{background:#e8f1f4} pre{white-space:pre-wrap;overflow-wrap:anywhere} iframe{width:100%;height:185px;border:1px solid #d6dee5} canvas{max-width:45%;height:auto;vertical-align:top;margin:5px} small{color:#52616d} .status{color:#176b76;font-weight:600}
+</style>
+<h1>Web Communication Paradigms</h1><div class="panel"><p>One score generator (12 updates, one every 500 ms) served via REST polling, SSE and WebSocket.</p><button id="run" onclick="run()">Compare 3 methods (~20 sec)</button><button onclick="save()">Save JSON</button><p class="status" id="status">Ready</p><div id="live"></div><div id="out"></div></div>
+<script>
+let results=[];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function compare(mode){
+  const {token}=await(await fetch("/start",{method:"POST"})).json();
+  const seen=new Set(),latencies=[];let bytes=0,requests=0;
+  function received(raw){
+    bytes+=new TextEncoder().encode(raw).length;
+    const data=JSON.parse(raw);
+    if(data&&!seen.has(data.id)){seen.add(data.id);latencies.push(Date.now()-data.sent);document.querySelector("#live").textContent=mode+" score: "+data.score+" (update "+data.id+")";}
+  }
+  if(mode==="REST"){
+    const started=performance.now();
+    for(let i=1;i<=9;i++){
+      await sleep(Math.max(0,started+i*750-performance.now()));
+      requests++;
+      received(await(await fetch("/poll?token="+token,{cache:"no-store"})).text());
+    }
+  }else if(mode==="SSE"){
+    requests=1;
+    await new Promise((resolve,reject)=>{
+      const stream=new EventSource("/events?token="+token);
+      const t=setTimeout(()=>{stream.close();resolve()},7200);
+      stream.onmessage=e=>{received(e.data);if(seen.size===12){clearTimeout(t);stream.close();resolve()}};
+      stream.onerror=()=>{clearTimeout(t);stream.close();resolve()};
+    });
+  }else{
+    requests=1;
+    await new Promise((resolve,reject)=>{
+      const ws=new WebSocket("ws://"+location.host+"/ws?token="+token);
+      const t=setTimeout(()=>{ws.close();resolve()},7200);
+      ws.onmessage=e=>received(e.data);ws.onclose=()=>{clearTimeout(t);resolve()};
+      ws.onerror=()=>{clearTimeout(t);resolve()};
+    });
+  }
+  return {mode,updates:seen.size,generated:12,meanLatency:latencies.length?latencies.reduce((a,b)=>a+b,0)/latencies.length:null,bytes,requests,latencies};
+}
+async function run(){
+  results=[];document.querySelector("#run").disabled=true;
+  for(const mode of ["REST","SSE","WebSocket"]){document.querySelector("#status").textContent="Testing "+mode;results.push(await compare(mode))}
+  document.querySelector("#out").innerHTML="<table><tr><th>Method</th><th>Updates</th><th>Mean latency (ms)</th><th>JSON bytes</th><th>Requests / connections</th></tr>"+results.map(r=>"<tr><td>"+r.mode+"</td><td>"+r.updates+"/12</td><td>"+(r.meanLatency?.toFixed(1)??"N/A")+"</td><td>"+r.bytes+"</td><td>"+r.requests+"</td></tr>").join("")+"</table>";
+  document.querySelector("#status").textContent="Finished";document.querySelector("#run").disabled=false;return results;
+}
+function save(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:"application/json"}));a.download="communication-results.json";a.click();}
+</script>
+</html>

@@ -1,0 +1,12 @@
+Windows Command Prompt - actual student test, 27 December 2026
+Command: ping cdn.jsdelivr.net
+Resolved host: cdn.jsdelivr.net.cdn.cloudflare.net [104.16.179.112]
+Reply times (ms): 5, 4, 4, 4
+Packets: sent 4, received 4, lost 0 (0% loss)
+Windows summary (ms): minimum 4, maximum 5, average 4
+Command: ping 127.0.0.1
+Reply times: <1 ms, <1 ms, <1 ms, <1 ms
+Packets: sent 4, received 4, lost 0 (0% loss)
+Windows summary (ms): minimum 0, maximum 0, average 0 (rounded)
+Evidence: ping-screenshot.webp
+The ping experiment was performed on the student's Windows PC, separately from the Chromium download benchmark in the test environment.

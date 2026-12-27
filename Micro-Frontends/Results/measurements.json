@@ -1,0 +1,162 @@
+[
+  {
+    "mode": "shell",
+    "trial": 1,
+    "ms": 25.699999999953434,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 1,
+    "ms": 17.399999999906868,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 2,
+    "ms": 24.799999999813735,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 2,
+    "ms": 26,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 3,
+    "ms": 20.799999999813735,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 3,
+    "ms": 13.5,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 4,
+    "ms": 14.5,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 4,
+    "ms": 16.699999999953434,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 5,
+    "ms": 29.0999999998603,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 5,
+    "ms": 17.0999999998603,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 6,
+    "ms": 16.9000000001397,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 6,
+    "ms": 10.900000000139698,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 7,
+    "ms": 17.399999999906868,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 7,
+    "ms": 16.800000000046566,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 8,
+    "ms": 17.299999999813735,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 8,
+    "ms": 13.299999999813735,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 9,
+    "ms": 23.699999999953434,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 9,
+    "ms": 21.800000000046566,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  },
+  {
+    "mode": "shell",
+    "trial": 10,
+    "ms": 21.399999999906868,
+    "jsBytes": 605,
+    "jsRequests": 3,
+    "rendered": 3
+  },
+  {
+    "mode": "monolith",
+    "trial": 10,
+    "ms": 20.800000000046566,
+    "jsBytes": 605,
+    "jsRequests": 1,
+    "rendered": 3
+  }
+]
