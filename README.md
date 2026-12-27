@@ -9,4 +9,4 @@ Install Python 3.10 or newer if needed. Open each folder and double-click RUN.ba
 GitHub repository: [web-engineering-labs](https://github.com/mohammed-shraim/web-engineering-labs). The five lab folders are included in this Git project. The repository is private; the instructor requires authorized access.
 
 ## Measurement
-Performance values are specific to the test environment. Re-run on your own computer before the discussion. Refer to each report for the exact measurements and limitations.
+All five final reports include the student's actual Chrome measurements on a Windows computer, tested on 27 December 2026. The Results folders contain the corresponding saved JSON and screenshots, including the CDN ping and offline fallback tests. See each report for method and limitations. Timing can vary on another computer.

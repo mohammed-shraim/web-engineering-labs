@@ -10,20 +10,20 @@ Compare the same Lodash 4.17.21 JavaScript file from jsDelivr and one local HTTP
 ## Run on Windows
 Open this folder and double-click `RUN.bat`, or open Command Prompt here:
 ```bat
-py -m pip install -r requirements.txt
-py app.py
+python -m pip install -r requirements.txt
+python app.py
 ```
-Open **http://127.0.0.1:8001** in the browser. On Linux/macOS, use `python3` instead of `py`. Stop the server with Ctrl+C in the terminal.
+Open **http://127.0.0.1:8001** in the browser. On Linux/macOS, use `python3` instead of `python`. Stop the server with Ctrl+C in the terminal.
 
 ## Experiment
-Click **Run 20 loads**. Each pair measures a public CDN and a local origin using the same file, ten trials each. Keep Chrome DevTools open (F12 > Network > Disable cache), inspect the file headers (x-cache / cf-cache-status) and timing, then click Save JSON. In a second terminal run `py distance.py` (or `python distance.py`) to record ping results. If the CDN blocks ICMP, use `tracert cdn.jsdelivr.net` on Windows or `traceroute cdn.jsdelivr.net` on Linux; compare against 127.0.0.1. Do not invent blocked measurements.
+Click **Run 20 loads**. Each pair measures a public CDN and a local origin using the same file, ten trials each. Keep Chrome DevTools open (F12 > Network > Disable cache), inspect the file headers (x-cache / cf-cache-status) and timing, then click Save JSON. In a second terminal run `python distance.py` (or `python distance.py`) to record ping results. If the CDN blocks ICMP, use `tracert cdn.jsdelivr.net` on Windows or `traceroute cdn.jsdelivr.net` on Linux; compare against 127.0.0.1. Do not invent blocked measurements.
 
 ## Source files
 app.py: local server; index.html: test page; lodash.min.js: identical pinned open-source file; distance.py: ping test. The file retains its original MIT notice.
 
 ## Measurement notes
 The origin is local for a straightforward classroom demo; it is not a remote single server. Browser cache is bypassed; CDN-side cache may still hit.
-The Results folder stores the test outputs included with the report; new runs produce different timings on different systems. The Windows ping test has been completed: CDN average 4 ms, local loopback <1 ms, 0% packet loss for both. See Results/ping.txt and Results/ping-screenshot.webp for the actual student test.
+The Results folder includes the final measurements and screenshots from the student's own Windows PC, captured on 27 December 2026. New runs may produce different timings. The Windows ping test has been completed: CDN average 4 ms, local loopback <1 ms, 0% packet loss for both. See Results/ping.txt and Results/ping-screenshot.webp for the actual student test.
 
 ## Git repository
 - [Coursework repository](https://github.com/mohammed-shraim/web-engineering-labs)

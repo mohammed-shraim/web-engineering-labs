@@ -5,14 +5,14 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 5.5
+      "ms": 2.599999999627471
     },
     {
       "id": 2,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 2.2999999998137355,
+      "ms": 1.400000000372529,
       "error": "Error: HTTP 503"
     },
     {
@@ -20,21 +20,21 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.300000000046566
+      "ms": 1.099999999627471
     },
     {
       "id": 4,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.6000000000931323
+      "ms": 1.199999999254942
     },
     {
       "id": 5,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 2,
+      "ms": 0.900000000372529,
       "error": "Error: HTTP 503"
     },
     {
@@ -42,21 +42,21 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.199999999953434
+      "ms": 1.099999999627471
     },
     {
       "id": 7,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 3
+      "ms": 0.900000000372529
     },
     {
       "id": 8,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 804.8999999999069,
+      "ms": 801,
       "error": "Error: HTTP 503"
     },
     {
@@ -64,28 +64,28 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4
+      "ms": 1.400000000372529
     },
     {
       "id": 10,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.300000000046566
+      "ms": 1.099999999627471
     },
     {
       "id": 11,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.5
+      "ms": 0.900000000372529
     },
     {
       "id": 12,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 1.2000000001862645,
+      "ms": 0.900000000372529,
       "error": "Error: HTTP 503"
     },
     {
@@ -93,21 +93,21 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.1000000000931323
+      "ms": 1.099999999627471
     },
     {
       "id": 14,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 1.8000000000465661
+      "ms": 0.900000000372529
     },
     {
       "id": 15,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 1.7999999998137355,
+      "ms": 1,
       "error": "Error: HTTP 503"
     },
     {
@@ -115,21 +115,21 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 1.9000000001396984
+      "ms": 0.900000000372529
     },
     {
       "id": 17,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 1.8000000000465661
+      "ms": 0.900000000372529
     },
     {
       "id": 18,
       "mode": "Unprotected",
       "status": "Failed",
       "attempts": 1,
-      "ms": 803.6999999999534,
+      "ms": 801.6999999992549,
       "error": "Error: HTTP 503"
     },
     {
@@ -137,21 +137,21 @@
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4.100000000093132
+      "ms": 1.5
     },
     {
       "id": 20,
       "mode": "Unprotected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.699999999953434
+      "ms": 1
     },
     {
       "id": 1,
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4,
+      "ms": 0.900000000372529,
       "value": 1
     },
     {
@@ -159,7 +159,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 2,
-      "ms": 28.799999999813735,
+      "ms": 1.900000000372529,
       "value": 2
     },
     {
@@ -167,7 +167,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 15,
+      "ms": 0.8999999985098839,
       "value": 3
     },
     {
@@ -175,7 +175,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 5.100000000093132,
+      "ms": 0.8999999985098839,
       "value": 4
     },
     {
@@ -183,7 +183,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 2,
-      "ms": 35.199999999953434,
+      "ms": 1.900000000372529,
       "value": 5
     },
     {
@@ -191,7 +191,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4.100000000093132,
+      "ms": 0.900000000372529,
       "value": 6
     },
     {
@@ -199,7 +199,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4.5,
+      "ms": 0.900000000372529,
       "value": 7
     },
     {
@@ -207,7 +207,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 2,
-      "ms": 370.89999999990687,
+      "ms": 352.69999999925494,
       "value": 8
     },
     {
@@ -215,7 +215,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 15.5,
+      "ms": 1.400000000372529,
       "value": 9
     },
     {
@@ -223,7 +223,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4.300000000046566,
+      "ms": 1.199999999254942,
       "value": 10
     },
     {
@@ -231,7 +231,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 2.6000000000931323,
+      "ms": 1,
       "value": 11
     },
     {
@@ -239,7 +239,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 2,
-      "ms": 17.199999999953434,
+      "ms": 1.900000000372529,
       "value": 12
     },
     {
@@ -247,7 +247,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 19.800000000046566,
+      "ms": 1.099999999627471,
       "value": 13
     },
     {
@@ -255,7 +255,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 9.199999999953434,
+      "ms": 1,
       "value": 14
     },
     {
@@ -263,7 +263,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 2,
-      "ms": 24.699999999953434,
+      "ms": 1.900000000372529,
       "value": 15
     },
     {
@@ -271,7 +271,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 4.099999999860302,
+      "ms": 1.5,
       "value": 16
     },
     {
@@ -279,7 +279,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 49.800000000046566,
+      "ms": 0.900000000372529,
       "value": 17
     },
     {
@@ -287,7 +287,7 @@
       "mode": "Protected",
       "status": "Fallback",
       "attempts": 4,
-      "ms": 1423.1999999999534,
+      "ms": 1403.0999999996275,
       "value": 17,
       "error": "AbortError: signal is aborted without reason"
     },
@@ -296,7 +296,7 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 20.9000000001397,
+      "ms": 2.300000000745058,
       "value": 19
     },
     {
@@ -304,17 +304,16 @@
       "mode": "Protected",
       "status": "Fresh",
       "attempts": 1,
-      "ms": 3,
+      "ms": 1,
       "value": 20
     }
   ],
   "offline": {
     "id": 99,
-    "mode": "Protected",
     "status": "Fallback",
     "attempts": 4,
-    "ms": 4.300000000046566,
     "value": 20,
-    "error": "TypeError: Failed to fetch"
+    "evidence": "browser-result.png",
+    "source": "Student browser screenshot; four failed requests are visible after restoring No throttling."
   }
 }

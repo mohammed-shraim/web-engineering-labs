@@ -10,10 +10,10 @@ Compare REST polling, Server-Sent Events (SSE) and WebSocket for one 12-update s
 ## Run on Windows
 Open this folder and double-click `RUN.bat`, or open Command Prompt here:
 ```bat
-py -m pip install -r requirements.txt
-py app.py
+python -m pip install -r requirements.txt
+python app.py
 ```
-Open **http://127.0.0.1:8004** in the browser. On Linux/macOS, use `python3` instead of `py`. Stop the server with Ctrl+C in the terminal.
+Open **http://127.0.0.1:8004** in the browser. On Linux/macOS, use `python3` instead of `python`. Stop the server with Ctrl+C in the terminal.
 
 ## Experiment
 Open DevTools Network, click **Compare 3 methods**, wait about 20 seconds, and save results. REST issues nine requests; SSE and WebSocket each use one connection. Inspect Fetch/XHR, EventStream and WS entries.
@@ -23,7 +23,7 @@ app.py: one score producer and three communication routes; index.html: clients, 
 
 ## Measurement notes
 The byte counter records received JSON text only; it excludes HTTP headers, SSE framing, WebSocket framing and setup request. Latency is server timestamp to unique client receipt.
-The Results folder stores the test outputs included with the report; new runs produce different timings on different systems.
+The Results folder includes the final measurements and screenshots from the student's own Windows PC, captured on 27 December 2026. New runs may produce different timings.
 
 ## Git repository
 - [Coursework repository](https://github.com/mohammed-shraim/web-engineering-labs)

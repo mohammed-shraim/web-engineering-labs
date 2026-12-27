@@ -9,4 +9,4 @@ Reply times: <1 ms, <1 ms, <1 ms, <1 ms
 Packets: sent 4, received 4, lost 0 (0% loss)
 Windows summary (ms): minimum 0, maximum 0, average 0 (rounded)
 Evidence: ping-screenshot.webp
-The ping experiment was performed on the student's Windows PC, separately from the Chromium download benchmark in the test environment.
+The ping experiment was performed on the student's Windows PC, separately from the Chrome download benchmark on the same Windows PC.
